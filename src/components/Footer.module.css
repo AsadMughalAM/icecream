@@ -1,0 +1,166 @@
+.footer {
+  position: relative;
+  z-index: 3;
+  background: var(--cocoa);
+  color: var(--cream);
+  padding: 4rem var(--pad) 2rem;
+  overflow: hidden;
+}
+/* pastel hairline tying the footer to the scroll-progress bar */
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--strawberry),
+    var(--mango),
+    var(--pistachio),
+    var(--blueberry)
+  );
+}
+
+.top {
+  max-width: 1480px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 2rem 0 3rem;
+}
+
+.lead {
+  max-width: 30rem;
+}
+.headline {
+  color: var(--cream);
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  line-height: 0.98;
+  margin: 0.8rem 0 1.6rem;
+}
+.cta {
+  margin-bottom: 1.8rem;
+}
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+}
+.socials a {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: rgba(251, 241, 231, 0.7);
+  position: relative;
+  transition: color 0.2s ease;
+}
+.socials a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1.5px;
+  background: var(--mango);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+}
+.socials a:hover {
+  color: var(--cream);
+}
+.socials a:hover::after {
+  transform: scaleX(1);
+}
+
+.cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem 3rem;
+}
+.cols > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.col {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mango);
+  margin-bottom: 0.4rem;
+}
+.cols a {
+  color: rgba(251, 241, 231, 0.78);
+  font-size: 0.98rem;
+  width: fit-content;
+  transition:
+    color 0.2s ease,
+    transform 0.2s var(--ease-out);
+}
+.cols a:hover {
+  color: var(--cream);
+  transform: translateX(4px);
+}
+
+/* big vibrant wordmark filled with the pastel gradient */
+.wordmark {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(5rem, 27vw, 26rem);
+  line-height: 0.78;
+  text-align: center;
+  letter-spacing: -0.03em;
+  margin: 1rem 0 0;
+  background: linear-gradient(
+    100deg,
+    var(--strawberry),
+    var(--mango) 38%,
+    var(--pistachio) 68%,
+    var(--blueberry)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+.wordDot {
+  color: var(--berry);
+  -webkit-text-fill-color: var(--berry);
+}
+
+.legal {
+  max-width: 1480px;
+  margin: -0.5rem auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(251, 241, 231, 0.12);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: rgba(251, 241, 231, 0.55);
+}
+.backTop a {
+  color: rgba(251, 241, 231, 0.7);
+  transition: color 0.2s ease;
+}
+.backTop a:hover {
+  color: var(--mango);
+}
+
+@media (max-width: 700px) {
+  .top {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+  .legal {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

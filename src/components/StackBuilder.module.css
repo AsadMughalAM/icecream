@@ -1,0 +1,88 @@
+.section {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 4rem var(--pad);
+  pointer-events: none;
+}
+.grid {
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.copy {
+  pointer-events: auto;
+}
+.stepStage {
+  position: relative;
+  min-height: 340px;
+  margin-top: 1.4rem;
+}
+.step {
+  position: absolute;
+  inset: 0;
+  max-width: 30rem;
+  will-change: transform, opacity;
+}
+.num {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.title {
+  font-size: var(--fs-h2);
+  margin-bottom: 0.6rem;
+}
+.flavor {
+  font-family: var(--mono);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.9rem;
+}
+.body {
+  font-size: var(--fs-body);
+  color: var(--cocoa-soft);
+  line-height: 1.65;
+}
+.hint {
+  margin-top: 2.5rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--cocoa-soft);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .section {
+    align-items: flex-start;
+    padding-top: 6rem;
+  }
+  .stageSpace {
+    display: none;
+  }
+  .stepStage {
+    min-height: 300px;
+  }
+  /* push copy to the bottom half so the centred 3D cone reads above it */
+  .copy {
+    align-self: end;
+    margin-top: 50vh;
+    background: linear-gradient(
+      to top,
+      var(--cream) 70%,
+      rgba(251, 241, 231, 0)
+    );
+    padding-top: 2rem;
+  }
+}

@@ -1,0 +1,229 @@
+/* =====================================================================
+   DOLLOP — design tokens + reset + base
+   Brand: small-batch handmade ice cream. Vibe: playful pastel candy,
+   but disciplined — boldness is spent on the live 3D scoop and the
+   drizzle path-follower, everything else stays quiet.
+   ===================================================================== */
+
+:root {
+  /* ---- palette ---------------------------------------------------- */
+  --cream: #fbf1e7; /* page background — whipped cream */
+  --cream-2: #fffdf9; /* raised surfaces / cards */
+  --cream-3: #f4e6d6; /* sunken / dividers */
+  --cocoa: #2e2422; /* primary ink */
+  --cocoa-soft: #7a6a62; /* muted ink */
+
+  --strawberry: #ff7e9d;
+  --pistachio: #8fd0a6;
+  --mango: #ffc95c;
+  --blueberry: #b9a8ff;
+  --berry: #e14b6a; /* hot accent — CTA, links, cherry */
+  --berry-ink: #b32f4c; /* darker berry for text on cream (AA) */
+  --choco: #7a4a32; /* waffle cone */
+
+  /* ---- type ------------------------------------------------------- */
+  --display: 'Fredoka', system-ui, sans-serif;
+  --body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --mono: 'Space Mono', ui-monospace, monospace;
+
+  /* fluid type scale */
+  --fs-mega: clamp(3rem, 9vw, 8.5rem);
+  --fs-h1: clamp(2.6rem, 7vw, 6rem);
+  --fs-h2: clamp(2rem, 4.5vw, 3.6rem);
+  --fs-h3: clamp(1.3rem, 2.2vw, 1.9rem);
+  --fs-body: clamp(1rem, 1.15vw, 1.18rem);
+  --fs-small: 0.82rem;
+
+  /* ---- space / radius / motion ------------------------------------ */
+  --pad: clamp(1.25rem, 5vw, 7rem);
+  --r-sm: 14px;
+  --r-md: 24px;
+  --r-lg: 40px;
+  --r-pill: 999px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --z-canvas: 1;
+  --z-content: 2;
+  --z-drizzle: 3;
+  --z-nav: 50;
+  --z-overlay: 100;
+
+  color-scheme: light;
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--cocoa);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis owns scrolling */
+  /* Clip sideways overflow on the SCROLL ROOT only. Doing it here (not on a
+     mid-tree wrapper like #root) keeps position:sticky working. */
+  overflow-x: hidden;
+}
+
+html,
+body {
+  width: 100%;
+  margin: 0;
+  background: var(--cream);
+  color: var(--cocoa);
+}
+/* NOTE: no overflow-x:hidden/clip on html, body or #root — it breaks
+   position:sticky for the flavor cards. Each section clips its own overflow
+   (marquee, horizontal track, footer wordmark) instead. */
+#root {
+  width: 100%;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--cocoa);
+}
+
+p {
+  margin: 0;
+}
+
+::selection {
+  background: var(--strawberry);
+  color: #fff;
+}
+
+/* visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--berry);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---- shared utility primitives ------------------------------------ */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--berry-ink);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 1.05em 1.9em;
+  min-height: 48px;
+  border-radius: var(--r-pill);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  background: var(--berry);
+  color: #fff;
+  transition:
+    transform 0.25s var(--ease-bounce),
+    background 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
+  box-shadow: 0 10px 26px -10px rgba(225, 75, 106, 0.7);
+  will-change: transform;
+}
+.btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  background: #f25c7a;
+}
+.btn:active {
+  transform: translateY(-1px) scale(0.99);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--cocoa);
+  box-shadow: inset 0 0 0 2px rgba(46, 36, 34, 0.18);
+}
+.btn--ghost:hover {
+  background: rgba(46, 36, 34, 0.05);
+  box-shadow: inset 0 0 0 2px rgba(46, 36, 34, 0.35);
+}
+
+/* a soft pastel chip */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.45em 0.95em;
+  border-radius: var(--r-pill);
+  font-family: var(--mono);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  background: var(--cream-2);
+  box-shadow: inset 0 0 0 1.5px rgba(46, 36, 34, 0.1);
+}
+
+/* generic section shell — namespaced, no element selectors that could
+   collide with component module classes */
+.shell {
+  position: relative;
+  z-index: var(--z-content);
+  padding-inline: var(--pad);
+  max-width: 1480px;
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

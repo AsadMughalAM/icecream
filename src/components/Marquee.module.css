@@ -1,0 +1,36 @@
+.wrap {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  background: var(--cocoa);
+  color: var(--cream);
+  padding: 1.1rem 0;
+  transform: rotate(-1.4deg) scale(1.03);
+  margin: 2rem 0;
+}
+.track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: scroll 28s linear infinite;
+}
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  white-space: nowrap;
+}
+.star {
+  color: var(--mango);
+}
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.wrap:hover .track {
+  animation-play-state: paused;
+}
